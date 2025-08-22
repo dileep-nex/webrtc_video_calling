@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "26250111102",
+    "project_id": "webrtc-video-calling-948b7",
+    "storage_bucket": "webrtc-video-calling-948b7.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:26250111102:android:0fc7f8d2cef3aa900e102f",
+        "android_client_info": {
+          "package_name": "com.nexever.webrtc_video_calling"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC6O5WnAaB24x0L02pgQ87ZumGesF1AThM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
