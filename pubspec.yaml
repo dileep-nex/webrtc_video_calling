@@ -26,12 +26,13 @@ dependencies:
 #  dropdown_button2: ^2.3.6
 #  collection: '>=1.16.0'
   livekit_client: ^2.5.0+hotfix.3
-  livekit_server_sdk: ^1.0.1
+#  livekit_server_sdk: ^1.0.1
   firebase_auth: ^6.0.1
   get: ^4.7.2
   firebase_storage: ^13.0.0
   cloud_firestore: ^6.0.0
   get_storage: ^2.1.1
+  dio: ^5.9.0
 
 
 dev_dependencies:

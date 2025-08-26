@@ -3,8 +3,7 @@ import 'package:get/get.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:livekit_client/livekit_client.dart';
-import 'package:livekit_server_sdk/livekit_server_sdk.dart';
-
+import '../../../../services/api_service.dart';
 import '../../../../services/firebase_service.dart';
 import '../../auth/controller/auth_controller.dart';
 
@@ -21,10 +20,11 @@ class VideoCallingController extends GetxController {
   final RxBool isCameraEnabled = true.obs;
   final RxBool isMicEnabled = true.obs;
 
-  // Static LiveKit configuration
-  static const String serverUrl = 'wss://video-calling-l95jd3ai.livekit.cloud';
-  static const String apiKey = 'APIxvi4iQDE9asK';
-  static const String apiSecret = 'vTXav1glCOipSSPWe8IkcPBwnf20s3M1VsoMdFwTFy9';
+  // Here is keys and api
+  String apiSecret = "myapp_devkey";
+  String apiKey = "supersecret_dev_123!@#";
+  String serverUrl = "wss://livekit.nexever.org";
+
 
   // Room parameters
   String roomName = '';
@@ -38,25 +38,36 @@ class VideoCallingController extends GetxController {
       roomName = Get.arguments['roomName'] ?? '';
       roomCreator = Get.arguments['roomCreator'] ?? '';
     }
+
     connectToRoom(roomName: roomName);
   }
 
   Future<String> generateToken() async {
-    final token = AccessToken(apiKey, apiSecret);
-    token.identity = authController.user!.uid;
-    token.addGrant(VideoGrant(
-      roomJoin: true,
-      room: roomName,
-      roomList: true
-    ));
+    final api = ApiService();
+    String tokenNew = '';
 
-    String tokenNew = await token.toJwt();
-    print("This is token: $tokenNew");
+    try {
+      final data = await api.getLivekitToken(
+        room: roomName,
+        user: roomCreator,
+      );
+      if (data != null && data["token"] != null) {
+        tokenNew = data["token"];
+        print("This is token: $tokenNew");
+      } else {
+        print("No token found in response");
+      }
+    } catch (e) {
+      print("Error: $e");
+    }
+
     return tokenNew;
   }
 
+
   Future<void> connectToRoom({required String roomName}) async {
     String token = await generateToken();
+    print("Here is token::: ${token}");
     isConnecting.value = true;
 
     try {
@@ -65,7 +76,7 @@ class VideoCallingController extends GetxController {
       _setupListeners();
       print("Here is creator name: ${roomCreator}");
       if(roomCreator !=''){
-        await updateOnFirebase( room: _room);
+         await updateOnFirebase( room: _room);
       }
 
 
@@ -96,10 +107,6 @@ class VideoCallingController extends GetxController {
   void _setupListeners() {
     _listener
       ?..on<RoomDisconnectedEvent>((event) {
-
-        // if(){
-        //
-        // }
         _firebaseService.deleteCallHistory(roomName);
         print("Check listener: RoomDisconnectedEvent: ${event.reason}");
 
